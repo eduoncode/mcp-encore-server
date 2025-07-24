@@ -4,3 +4,9 @@ encore.gen.cue
 /.encore
 node_modules
 /encore.gen
+.env
+
+# Docker
+.docker/
+docker-compose.override.yml
+*.log
