@@ -1,5 +1,3 @@
--- Script de inicialização do banco de dados
--- Este arquivo será executado automaticamente quando o container PostgreSQL for criado
 
 -- Criar um schema de exemplo
 CREATE SCHEMA IF NOT EXISTS mcp_schema;
