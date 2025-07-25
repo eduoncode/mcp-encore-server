@@ -1,4 +1,4 @@
-import { Database } from "./core/DatabaseClass";
+import { Database } from "./core/Database";
 import log from "encore.dev/log";
 import { api } from "encore.dev/api";
 
