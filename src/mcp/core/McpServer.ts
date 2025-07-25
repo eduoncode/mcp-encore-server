@@ -68,8 +68,10 @@ export class MCPServerService {
         return;
       }
 
-      // Implementar lógica de desconexão se disponível no SDK
       this.isConnected = false;
+      if (!this.isConnected) {
+        await this.server.close();
+      }
       log.info("MCPServer desconectado");
     } catch (error) {
       log.error("Erro ao desconectar MCPServer:", error);
