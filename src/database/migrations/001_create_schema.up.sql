@@ -1,2 +1,5 @@
--- Criar schema se nao existir
-CREATE SCHEMA IF NOT EXISTS mcp_schema;
+-- Criar schema se nao existir (SQL Server)
+IF NOT EXISTS (SELECT * FROM sys.schemas WHERE name = 'mcp_schema')
+BEGIN
+    EXEC('CREATE SCHEMA mcp_schema')
+END
