@@ -1,5 +1,5 @@
 import log from "encore.dev/log";
-import { Database } from "./database";
+import { Database } from "./core/Database";
 
 /**
  * Exemplo de uso demonstrando o workflow completo
