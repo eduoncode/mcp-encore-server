@@ -4,17 +4,6 @@ import { api } from "encore.dev/api";
 
 export const databaseService = new Database();
 
-export const getStatus = api(
-  { expose: true, method: "GET", path: "/database/status" },
-  async (): Promise<{ status: string; connected: boolean }> => {
-    const connected = await databaseService.isConnected();
-    return {
-      status: "ok",
-      connected,
-    };
-  }
-);
-
 databaseService
   .isConnected()
   .then((connected) => {
