@@ -1,6 +1,6 @@
 import { api } from "encore.dev/api";
 import { ToolCreationAttributes } from "../models";
-import { toolsService } from "../core/ToolRepository";
+import { toolsRepository } from "../core/ToolRepository";
 import log from "encore.dev/log";
 
 interface CreateToolRequest {
@@ -44,7 +44,7 @@ export const createTool = api(
         annotations: req.annotations || {},
       };
 
-      const tool = await toolsService.createTool(toolData);
+      const tool = await toolsRepository.createTool(toolData);
       return {
         ...tool.toJSON(),
         createdAt: tool.createdAt?.toISOString() || "",

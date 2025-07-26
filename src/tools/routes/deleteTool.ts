@@ -1,5 +1,5 @@
 import { api } from "encore.dev/api";
-import { toolsService } from "../core/ToolRepository";
+import { toolsRepository } from "../core/ToolRepository";
 import log from "encore.dev/log";
 
 /**
@@ -15,7 +15,7 @@ export const deleteTool = api(
     log.info(`Deletando ferramenta: ${id}`);
 
     try {
-      const success = await toolsService.deleteTool(id);
+      const success = await toolsRepository.deleteTool(id);
       if (!success) {
         throw new Error("Ferramenta não encontrada");
       }

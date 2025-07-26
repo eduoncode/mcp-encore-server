@@ -1,6 +1,6 @@
 import { api } from "encore.dev/api";
 import log from "encore.dev/log";
-import { toolsService } from "../core/ToolRepository";
+import { toolsRepository } from "../core/ToolRepository";
 
 interface ToolsListResponse {
   tools: any[];
@@ -17,7 +17,7 @@ export const getReadOnlyTools = api(
     log.info("Listando ferramentas somente leitura");
 
     try {
-      const tools = await toolsService.getReadOnlyTools();
+      const tools = await toolsRepository.getReadOnlyTools();
       return {
         tools: tools.map((tool) => tool.toJSON()),
         total: tools.length,

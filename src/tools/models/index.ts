@@ -1,4 +1,3 @@
-// Exportar todos os modelos do serviço tools
 export {
   Tool,
   type ToolAttributes,

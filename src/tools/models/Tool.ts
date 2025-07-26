@@ -75,6 +75,7 @@ export class Tool extends Model<ToolAttributes, ToolCreationAttributes> {
   @Column({
     type: DataType.TEXT,
     validate: {
+      notEmpty: true,
       isValidSchema(value: any) {
         let parsedValue = value;
         if (typeof value === "string") {

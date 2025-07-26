@@ -1,6 +1,6 @@
 import { api } from "encore.dev/api";
 import log from "encore.dev/log";
-import { toolsService } from "../core/ToolRepository";
+import { toolsRepository } from "../core/ToolRepository";
 
 interface PaginatedToolsRequest {
   limit?: number;
@@ -25,7 +25,7 @@ export const getToolsPaginated = api(
     );
 
     try {
-      const result = await toolsService.getToolsPaginated(limit, offset);
+      const result = await toolsRepository.getToolsPaginated(limit, offset);
       return {
         tools: result.tools.map((tool) => tool.toJSON()),
         total: result.total,

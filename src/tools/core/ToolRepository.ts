@@ -3,9 +3,9 @@ import { Op } from "sequelize";
 import { Tool, type ToolCreationAttributes } from "../models";
 import { databaseService } from "../../database/database";
 
-export class ToolRepository {
+class ToolRepository {
   constructor() {
-    log.info("ToolsService initialized");
+    log.info("toolsRepository initialized");
   }
 
   /**
@@ -254,4 +254,4 @@ export class ToolRepository {
   }
 }
 
-export const toolsService = new ToolRepository();
+export const toolsRepository = new ToolRepository();

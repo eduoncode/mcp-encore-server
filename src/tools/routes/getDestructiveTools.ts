@@ -1,6 +1,6 @@
 import { api } from "encore.dev/api";
 import log from "encore.dev/log";
-import { toolsService } from "../core/ToolRepository";
+import { toolsRepository } from "../core/ToolRepository";
 
 interface ToolsListResponse {
   tools: any[];
@@ -17,7 +17,7 @@ export const getDestructiveTools = api(
     log.info("Listando ferramentas destrutivas");
 
     try {
-      const tools = await toolsService.getDestructiveTools();
+      const tools = await toolsRepository.getDestructiveTools();
       return {
         tools: tools.map((tool) => tool.toJSON()),
         total: tools.length,

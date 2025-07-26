@@ -1,5 +1,5 @@
 import { api } from "encore.dev/api";
-import { toolsService } from "../core/ToolRepository";
+import { toolsRepository } from "../core/ToolRepository";
 import log from "encore.dev/log";
 
 interface UpdateToolRequest {
@@ -41,7 +41,7 @@ export const updateTool = api(
     log.info(`Atualizando ferramenta: ${id}`);
 
     try {
-      const tool = await toolsService.updateTool(id, updateData);
+      const tool = await toolsRepository.updateTool(id, updateData);
       if (!tool) {
         throw new Error("Ferramenta não encontrada");
       }

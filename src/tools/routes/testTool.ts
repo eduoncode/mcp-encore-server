@@ -1,5 +1,5 @@
 import { api } from "encore.dev/api";
-import { toolsService } from "../core/ToolRepository";
+import { toolsRepository } from "../core/ToolRepository";
 import log from "encore.dev/log";
 
 interface TestToolResponse {
@@ -36,7 +36,7 @@ export const testCreateTool = api(
 
       log.info("Dados do teste:", JSON.stringify(testToolData, null, 2));
 
-      const tool = await toolsService.createTool(testToolData);
+      const tool = await toolsRepository.createTool(testToolData);
 
       return {
         success: true,

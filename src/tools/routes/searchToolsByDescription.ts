@@ -1,6 +1,6 @@
 import { api } from "encore.dev/api";
 import log from "encore.dev/log";
-import { toolsService } from "../core/ToolRepository";
+import { toolsRepository } from "../core/ToolRepository";
 
 interface SearchToolsRequest {
   searchTerm: string;
@@ -21,7 +21,9 @@ export const searchToolsByDescription = api(
     log.info(`Buscando ferramentas por descrição: ${req.searchTerm}`);
 
     try {
-      const tools = await toolsService.searchToolsByDescription(req.searchTerm);
+      const tools = await toolsRepository.searchToolsByDescription(
+        req.searchTerm
+      );
       return {
         tools: tools.map((tool) => tool.toJSON()),
         total: tools.length,

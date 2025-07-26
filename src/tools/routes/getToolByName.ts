@@ -1,5 +1,5 @@
 import { api } from "encore.dev/api";
-import { toolsService } from "../core/ToolRepository";
+import { toolsRepository } from "../core/ToolRepository";
 import log from "encore.dev/log";
 
 interface GetToolByNameResponse {
@@ -26,7 +26,7 @@ export const getToolByName = api(
     log.info(`Buscando ferramenta por nome: ${name}`);
 
     try {
-      const tool = await toolsService.getToolByName(name);
+      const tool = await toolsRepository.getToolByName(name);
       if (!tool) {
         throw new Error("Ferramenta não encontrada");
       }
