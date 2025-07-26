@@ -30,10 +30,6 @@ if (-not (Test-Path ".env")) {
 Write-Host "🛑 Parando containers existentes..." -ForegroundColor Yellow
 docker-compose down 2>$null
 
-# Remover volumes antigos se existirem (opcional - descomente se necessário)
-# Write-Host "🗑️ Removendo volumes antigos..." -ForegroundColor Yellow
-# docker volume rm mcp-encore-server_mssql_data 2>$null
-
 # Iniciar os serviços
 Write-Host "🔄 Iniciando serviços SQL Server..." -ForegroundColor Yellow
 docker-compose up -d
@@ -43,25 +39,59 @@ Write-Host "⏳ Aguardando SQL Server inicializar..." -ForegroundColor Yellow
 $maxAttempts = 30
 $attempt = 0
 
-do {
+while ($true) {
     $attempt++
     Write-Host "   Tentativa $attempt/$maxAttempts..." -ForegroundColor Cyan
-    
+
     $healthStatus = docker inspect --format='{{.State.Health.Status}}' mcp-encore-mssql 2>$null
-    
+
     if ($healthStatus -eq "healthy") {
         Write-Host "✅ SQL Server está pronto!" -ForegroundColor Green
         break
     }
-    
+
     if ($attempt -eq $maxAttempts) {
         Write-Host "❌ Timeout aguardando SQL Server" -ForegroundColor Red
         Write-Host "Verificar logs com: docker-compose logs mssql" -ForegroundColor Yellow
         exit 1
     }
-    
+
     Start-Sleep -Seconds 2
-} while ($true)
+}
+
+# Verificar se o sqlcmd está disponível no contêiner
+Write-Host "Verificando se o sqlcmd está disponível no contêiner..." -ForegroundColor Yellow
+$cmdCheck = docker exec mcp-encore-mssql bash -c "command -v /opt/mssql-tools18/bin/sqlcmd" 2>$null
+if (-not $cmdCheck) {
+    Write-Host "❌ O comando sqlcmd não está disponível no contêiner mcp-encore-mssql" -ForegroundColor Red
+    Write-Host "Por favor, verifique se a imagem do contêiner inclui o sqlcmd ou instale-o manualmente." -ForegroundColor Yellow
+    exit 1
+}
+
+# Criar banco de dados encore_dev se não existir
+Write-Host "🗄️ Verificando/criando banco de dados encore_dev..." -ForegroundColor Yellow
+$createDbResult = docker exec mcp-encore-mssql /opt/mssql-tools18/bin/sqlcmd -S localhost -U sa -P "EncorePassword123!" -C -Q @"
+IF NOT EXISTS(SELECT * FROM sys.databases WHERE name = 'encore_dev')
+BEGIN
+    CREATE DATABASE encore_dev;
+    PRINT 'Banco de dados encore_dev criado com sucesso';
+END
+ELSE
+BEGIN
+    PRINT 'Banco de dados encore_dev já existe';
+END
+"@
+
+if ($createDbResult -match "criado com sucesso") {
+    Write-Host "✅ Banco de dados encore_dev criado!" -ForegroundColor Green
+} elseif ($createDbResult -match "já existe") {
+    Write-Host "✅ Banco de dados encore_dev já existe" -ForegroundColor Green
+} else {
+    Write-Host "❌ Erro ao criar banco de dados encore_dev" -ForegroundColor Red
+    Write-Host "Detalhes: $createDbResult" -ForegroundColor Yellow
+    Write-Host "Verificar logs com: docker-compose logs mssql" -ForegroundColor Yellow
+    exit 1
+}
 
 # Verificar se as dependências npm estão instaladas
 if (-not (Test-Path "node_modules")) {
