@@ -6,6 +6,7 @@
   "license": "MPL-2.0",
   "type": "module",
   "scripts": {
+    "type-check": "tsc --noEmit",
     "test": "vitest",
     "setup:dev": "pwsh ./setup-dev.ps1",
     "docker:up": "docker-compose up -d",

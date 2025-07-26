@@ -16,6 +16,10 @@
     /* Strict Type-Checking Options */
     "strict": true,
 
+    /* Decorator Options */
+    "experimentalDecorators": true,
+    "emitDecoratorMetadata": true,
+
     /* Module Resolution Options */
     "moduleResolution": "bundler",
     "allowSyntheticDefaultImports": true,
