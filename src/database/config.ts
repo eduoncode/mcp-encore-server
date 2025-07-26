@@ -2,6 +2,7 @@ import { Sequelize } from "sequelize-typescript";
 
 import log from "encore.dev/log";
 import { Tool } from "../tools/models/Tool";
+import { Resource } from "../resources/models";
 
 export const SEQUELIZE_TYPESCRIPT_CONFIG = new Sequelize({
   database: process.env.DB_NAME || "encore_dev",
@@ -36,6 +37,7 @@ export const initializeModels = async (): Promise<void> => {
     );
 
     await Tool.initializeModel(SEQUELIZE_TYPESCRIPT_CONFIG);
+    await Resource.initializeModel(SEQUELIZE_TYPESCRIPT_CONFIG);
 
     if (SEQUELIZE_TYPESCRIPT_CONFIG.models.Tool) {
       log.info("Tool model successfully registered.");
