@@ -2,7 +2,10 @@ import { api } from "encore.dev/api";
 import log from "encore.dev/log";
 
 import { resourcesRepository } from "../core/ResourceRepository";
-import { ResourceCreationAttributes } from "../types/resource.types";
+import {
+  ResourceCreationAttributes,
+  ResourceResponse,
+} from "../types/resource.types";
 
 interface CreateResourceRequest {
   uri: string;
@@ -12,25 +15,14 @@ interface CreateResourceRequest {
   content_source_config?: string;
 }
 
-interface CreateResourceResponse {
-  id: number;
-  uri: string;
-  name: string;
-  description: string;
-  mime_type: string;
-  content_source_config: string;
-  createdAt: string;
-  updatedAt: string;
-}
-
 export const createResource = api(
   {
     expose: true,
     method: "POST",
     path: "/resource",
   },
-  async (req: CreateResourceRequest): Promise<CreateResourceResponse> => {
-    log.info(`Criando nova ferramenta: ${req.name}`);
+  async (req: CreateResourceRequest): Promise<ResourceResponse> => {
+    log.info(`Criando novo recurso: ${req.name}`);
 
     try {
       const resourceData: ResourceCreationAttributes = {
@@ -42,10 +34,19 @@ export const createResource = api(
       };
 
       const resource = await resourcesRepository.createResource(resourceData);
+      const resourceOutput = resource.toJSON();
+
       return {
-        ...resource.toJSON(),
-        createdAt: resource.createdAt.toISOString() || "",
-        updatedAt: resource.createdAt.toISOString() || "",
+        resource: {
+          id: resourceOutput.id,
+          uri: resourceOutput.uri,
+          name: resourceOutput.name,
+          description: resourceOutput.description,
+          mime_type: resourceOutput.mime_type,
+          content_source_config: resourceOutput.content_source_config,
+          createdAt: resourceOutput.createdAt,
+          updatedAt: resourceOutput.updatedAt,
+        },
       };
     } catch (error) {
       log.error("Erro ao criar recurso:", error);

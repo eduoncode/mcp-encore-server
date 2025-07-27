@@ -11,6 +11,33 @@ export interface ResourceAttributes extends BaseModelAttributes {
   content_source_config: string;
 }
 
+export interface ResourceOutput {
+  id: number;
+  uri: string;
+  name: string;
+  description: string;
+  mime_type: string;
+  content_source_config: string;
+  createdAt?: Date;
+  updatedAt?: Date;
+}
+
+/**
+ * Resposta da listagem de recursos
+ */
+export interface ResourcesListResponse {
+  resources: ResourceOutput[];
+  total: number;
+  hasMore?: boolean;
+}
+
+/**
+ * Resposta de um único recurso
+ */
+export interface ResourceResponse {
+  resource: ResourceOutput;
+}
+
 /**
  * Atributos para criação de Resource
  */
@@ -43,7 +70,7 @@ export interface ResourceSearchParams {
 export interface ContentSourceConfig {
   type: "file" | "url" | "database" | "api";
   source: string;
-  credentials?: Record<string, any>;
+  credentials?: Record<string, unknown>;
   refreshInterval?: number;
   cachePolicy?: "no-cache" | "cache" | "cache-first";
 }

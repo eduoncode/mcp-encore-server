@@ -50,6 +50,13 @@ export interface ToolOutput {
 }
 
 /**
+ * Resposta de uma única ferramenta
+ */
+export interface ToolResponse {
+  tool: ToolOutput;
+}
+
+/**
  * Resposta da listagem de ferramentas
  */
 export interface ToolsListResponse {

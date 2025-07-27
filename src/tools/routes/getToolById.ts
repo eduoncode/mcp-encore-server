@@ -1,28 +1,15 @@
 import { api } from "encore.dev/api";
 import log from "encore.dev/log";
 import { toolsRepository } from "../core/ToolRepository";
-
-interface GetToolByIdResponse {
-  id: number;
-  name: string;
-  description: string;
-  inputSchema: {
-    type: "object";
-    properties: Record<string, any>;
-    required?: string[];
-  };
-  implementationPath: string;
-  annotations?: Record<string, any>;
-  createdAt: string;
-  updatedAt: string;
-}
+import { ToolResponse } from "../types/tool.types";
+import { transformToolToOutput } from "../../shared/utils/response.utils";
 
 /**
  * Buscar ferramenta por ID
  */
 export const getToolById = api(
   { expose: true, method: "GET", path: "/tools/:id" },
-  async ({ id }: { id: number }): Promise<GetToolByIdResponse> => {
+  async ({ id }: { id: number }): Promise<ToolResponse> => {
     log.info(`Buscando ferramenta por ID: ${id}`);
 
     try {
@@ -30,14 +17,14 @@ export const getToolById = api(
       if (!tool) {
         throw new Error("Ferramenta não encontrada");
       }
+
+      const toolData = tool.toJSON();
       return {
-        ...tool.toJSON(),
-        createdAt: tool.createdAt?.toISOString() || "",
-        updatedAt: tool.updatedAt?.toISOString() || "",
+        tool: transformToolToOutput(toolData),
       };
     } catch (error) {
-      log.error(`Erro ao buscar ferramenta ${id}:`, error);
-      throw error;
+      log.error("Erro ao buscar ferramenta:", error);
+      throw new Error("Erro ao buscar ferramenta");
     }
   }
 );
