@@ -6,7 +6,7 @@ import {
   createTextField,
   createJsonField,
 } from "../../database/core";
-import type { ToolInputSchema, ToolAnnotations } from "../types/tool.types";
+import type { ToolInputSchema, ToolAnnotationsFull } from "../types/tool.types";
 
 @AutoRegister("tools")
 @Table({
@@ -42,7 +42,7 @@ export class Tool extends BaseModel {
     required: false,
     validate: "object",
   })
-  declare annotations: ToolAnnotations;
+  declare annotations: ToolAnnotationsFull;
 
   // Métodos de negócio simplificados
   public isReadOnly(): boolean {
@@ -53,11 +53,11 @@ export class Tool extends BaseModel {
     return this.annotations?.destructiveHint === true;
   }
 
-  public getAnnotation(key: string): any {
+  public getAnnotation(key: string): unknown {
     return this.annotations?.[key];
   }
 
-  public setAnnotation(key: string, value: any): void {
+  public setAnnotation(key: string, value: unknown): void {
     if (!this.annotations) {
       this.annotations = {};
     }

@@ -1,16 +1,11 @@
 import { api } from "encore.dev/api";
 import log from "encore.dev/log";
 import { toolsRepository } from "../core/ToolRepository";
+import { ToolsListResponse, ToolOutput } from "../types/tool.types";
 
 interface PaginatedToolsRequest {
   limit?: number;
   offset?: number;
-}
-
-interface ToolsListResponse {
-  tools: any[];
-  total: number;
-  hasMore?: boolean;
 }
 
 /**
@@ -26,8 +21,27 @@ export const getToolsPaginated = api(
 
     try {
       const result = await toolsRepository.getToolsPaginated(limit, offset);
+      const toolsOutput = result.tools.map(tool => {
+        const toolData = tool.toJSON();
+        return {
+          id: toolData.id,
+          name: toolData.name,
+          description: toolData.description,
+          inputSchema: toolData.inputSchema,
+          implementationPath: toolData.implementationPath,
+          annotations: toolData.annotations
+            ? {
+                readOnlyHint: toolData.annotations.readOnlyHint,
+                destructiveHint: toolData.annotations.destructiveHint,
+              }
+            : undefined,
+          createdAt: toolData.createdAt,
+          updatedAt: toolData.updatedAt,
+        } satisfies ToolOutput;
+      });
+
       return {
-        tools: result.tools.map(tool => tool.toJSON()),
+        tools: toolsOutput,
         total: result.total,
         hasMore: result.hasMore,
       };

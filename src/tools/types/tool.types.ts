@@ -5,17 +5,23 @@ import { BaseModelAttributes, BaseCreationAttributes } from "../../shared";
  */
 export interface ToolInputSchema {
   type: "object";
-  properties: Record<string, any>;
+  properties: Record<string, unknown>;
   required?: string[];
 }
 
 /**
- * Anotações para ferramentas
+ * Anotações para ferramentas (versão compatível com Encore)
  */
 export interface ToolAnnotations {
   readOnlyHint?: boolean;
   destructiveHint?: boolean;
-  [key: string]: any;
+}
+
+/**
+ * Anotações para ferramentas (versão completa para uso interno)
+ */
+export interface ToolAnnotationsFull extends ToolAnnotations {
+  [key: string]: unknown;
 }
 
 /**
@@ -26,7 +32,30 @@ export interface ToolAttributes extends BaseModelAttributes {
   description: string;
   inputSchema: ToolInputSchema;
   implementationPath: string;
+  annotations?: ToolAnnotationsFull;
+}
+
+/**
+ * Output da ferramenta para APIs (compatível com Encore)
+ */
+export interface ToolOutput {
+  id: number;
+  name: string;
+  description: string;
+  inputSchema: ToolInputSchema;
+  implementationPath: string;
   annotations?: ToolAnnotations;
+  createdAt?: Date;
+  updatedAt?: Date;
+}
+
+/**
+ * Resposta da listagem de ferramentas
+ */
+export interface ToolsListResponse {
+  tools: ToolOutput[];
+  total: number;
+  hasMore?: boolean;
 }
 
 /**
@@ -60,7 +89,7 @@ export interface ToolSearchParams {
  */
 export interface ToolTestResult {
   success: boolean;
-  result?: any;
+  result?: unknown;
   error?: string;
   executionTime?: number;
 }

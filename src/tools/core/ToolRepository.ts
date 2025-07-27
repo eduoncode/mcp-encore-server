@@ -4,6 +4,7 @@ import { Tool } from "../models";
 import type { ToolCreationAttributes } from "../types/tool.types";
 
 import { databaseService } from "../../database/database";
+import { SequelizeValidationError } from "../../shared/interfaces/sequelize-validation.interface";
 
 class ToolRepository {
   constructor() {
@@ -53,10 +54,11 @@ class ToolRepository {
       const tool = await Tool.create(toolData);
       log.info(`Tool created successfully: ${tool.name}`);
       return tool;
-    } catch (error: any) {
-      if (error.name === "SequelizeValidationError") {
+    } catch (error: unknown) {
+      if (error instanceof Error && error.name === "SequelizeValidationError") {
         log.error("Validation errors:");
-        error.errors?.forEach((e: any) => {
+        const validationError = error as SequelizeValidationError;
+        validationError.errors?.forEach(e => {
           log.error(
             `  - Field: ${e.path}, Message: ${
               e.message
@@ -64,10 +66,13 @@ class ToolRepository {
           );
         });
       }
+      const errorMessage =
+        error instanceof Error ? error.message : String(error);
+      const errorName = error instanceof Error ? error.name : "Unknown";
       log.error("Failed to create tool:", {
-        name: error.name,
-        message: error.message,
-        errors: error.errors,
+        name: errorName,
+        message: errorMessage,
+        errors: (error as SequelizeValidationError).errors,
       });
       throw error;
     }
