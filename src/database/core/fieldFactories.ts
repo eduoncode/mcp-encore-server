@@ -1,4 +1,4 @@
-import { DataType, AllowNull, Column } from "sequelize-typescript";
+import { DataType, Column } from "sequelize-typescript";
 
 /**
  * Configurações para campos string
@@ -32,11 +32,11 @@ export function createStringField(options: StringFieldOptions = {}) {
 
   return function (target: any, propertyKey: string) {
     const decorators = [
-      AllowNull(!required),
       Column({
         type: DataType.STRING,
         unique,
         defaultValue,
+        allowNull: !required,
         validate: {
           ...(required && { notEmpty: true }),
           len: length,
@@ -59,9 +59,9 @@ export function createTextField(
 
   return function (target: any, propertyKey: string) {
     const decorators = [
-      AllowNull(!required),
       Column({
         type: DataType.TEXT,
+        allowNull: !required,
         validate: {
           ...(required && { notEmpty: true }),
           ...(maxLength && { len: [0, maxLength] }),
@@ -85,10 +85,10 @@ export function createJsonField(options: JsonFieldOptions = {}) {
 
   return function (target: any, propertyKey: string) {
     const decorators = [
-      AllowNull(!required),
       Column({
         type: DataType.TEXT,
         defaultValue,
+        allowNull: !required,
         validate: {
           ...(required && { notEmpty: true }),
           isValidJson(value: any) {
