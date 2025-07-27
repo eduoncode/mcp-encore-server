@@ -3,8 +3,12 @@ import log from "encore.dev/log";
 import { ModelRegistry } from "./core/ModelRegistry";
 
 // Imports dos modelos (necessário para que os decorators sejam executados)
+// eslint-disable-next-line @typescript-eslint/no-unused-vars
 import { Tool } from "../tools/models/Tool";
+// eslint-disable-next-line @typescript-eslint/no-unused-vars
 import { Resource } from "../resources/models/Resource";
+// eslint-disable-next-line @typescript-eslint/no-unused-vars
+import { Prompt } from "../prompts/models/Prompt";
 
 export const SEQUELIZE_TYPESCRIPT_CONFIG = new Sequelize({
   database: process.env.DB_NAME || "encore_dev",

@@ -100,8 +100,13 @@ export class Database {
         }
 
         if (!this.sequelizeInstance.models.Resource) {
-          log.error("Tool model still not available after initialization");
+          log.error("Resource model still not available after initialization");
           throw new Error("Failed to initialize Resource model properly");
+        }
+
+        if (!this.sequelizeInstance.models.Prompt) {
+          log.error("Prompt model still not available after initialization");
+          throw new Error("Failed to initialize Prompt model properly");
         }
 
         log.info("All models verified and ready for use");
