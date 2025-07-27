@@ -24,7 +24,7 @@ export class Prompt extends BaseModel {
   @createStringField({
     required: false,
     unique: false,
-    length: [3, 500],
+    length: [0, 500],
   })
   declare description: string;
 
@@ -50,3 +50,5 @@ export class Prompt extends BaseModel {
   //   log.info("Prompt model custom initialization completed");
   // }
 }
+
+export default Prompt;

@@ -3,16 +3,25 @@ import { databaseService } from "../../database/database";
 import { PromptCreationAttributes } from "../types/prompt.types";
 import { Prompt } from "../models/Prompt";
 
-export class PromptRepositoy {
+interface SequelizeValidationError extends Error {
+  name: "SequelizeValidationError";
+  errors: Array<{
+    path: string;
+    message: string;
+    value: unknown;
+  }>;
+}
+
+export class PromptRepository {
   constructor() {
-    log.info("\x1b[32mPromptRepositoy initialized\x1b[32m");
+    log.info("\x1b[32mPromptRepository initialized\x1b[32m");
   }
 
   async createPrompt(promptData: PromptCreationAttributes) {
     await databaseService.ensureInitialized();
 
     const sequelize = databaseService.getSequelize();
-    if (!sequelize.models.Prompts) {
+    if (!sequelize.models.Prompt) {
       log.error("Prompt model is not registered in Sequelize instance");
       throw new Error("Prompt model is not properly initialized");
     }
@@ -34,10 +43,11 @@ export class PromptRepositoy {
       const prompt = await Prompt.create(promptData);
       log.info(`Prompt created successfully: ${prompt.name}`);
       return prompt;
-    } catch (error: any) {
-      if (error.name === "SequelizeValidationError") {
+    } catch (error: unknown) {
+      if (error instanceof Error && error.name === "SequelizeValidationError") {
         log.error("Validation errors:");
-        error.errors?.forEach((e: any) => {
+        const validationError = error as SequelizeValidationError;
+        validationError.errors?.forEach(e => {
           log.error(
             ` - Field: ${e.path}, Message: ${
               e.message
@@ -45,14 +55,17 @@ export class PromptRepositoy {
           );
         });
       }
+      const errorMessage =
+        error instanceof Error ? error.message : String(error);
+      const errorName = error instanceof Error ? error.name : "Unknown";
       log.error("Failed to create prompt:", {
-        name: error.name,
-        message: error.message,
-        errors: error.errors,
+        name: errorName,
+        message: errorMessage,
+        errors: (error as SequelizeValidationError).errors,
       });
       throw error;
     }
   }
 }
 
-export const promptRepository = new PromptRepositoy();
+export const promptRepository = new PromptRepository();
