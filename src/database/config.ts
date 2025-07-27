@@ -35,13 +35,17 @@ export const initializeModels = async (): Promise<void> => {
   try {
     await SEQUELIZE_TYPESCRIPT_CONFIG.authenticate();
     log.info(
-      "Database connection established successfully with TypeScript models."
+      "\x1b[7;49;36mDatabase connection established successfully with TypeScript models.\x1b[7;49;36m"
     );
 
     await ModelRegistry.initializeAll(SEQUELIZE_TYPESCRIPT_CONFIG);
 
     const registryInfo = ModelRegistry.getRegistryInfo();
-    log.info("Registered models:", registryInfo);
+    log.info(
+      `\x1b[7;49;92mRegistered models: ${JSON.stringify(
+        registryInfo
+      )}\x1b[7;49;92m`
+    );
 
     if (process.env.DB_SYNCHRONIZE === "true") {
       log.info("Synchronizing models with database...");

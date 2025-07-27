@@ -36,7 +36,7 @@ export class ModelRegistry {
       schema,
     });
 
-    log.info(`Model registered: ${modelClass.name} -> ${key}`);
+    log.info(`\x1b[35mModel registered: ${modelClass.name} -> ${key}\x1b[35m`);
   }
 
   /**
@@ -52,7 +52,9 @@ export class ModelRegistry {
   static async initializeAll(sequelize: Sequelize): Promise<void> {
     const models = this.getRegisteredModels();
 
-    log.info(`Initializing ${models.length} registered models...`);
+    log.info(
+      `\x1b[7;49;36mInitializing ${models.length} registered models...\x1b[7;49;36m`
+    );
 
     // Primeiro, adiciona todos os modelos ao Sequelize
     const modelClasses = models.map((m) => m.modelClass);
@@ -74,7 +76,9 @@ export class ModelRegistry {
         }
 
         if (sequelize.models[modelClass.name]) {
-          log.info(`✅ ${modelClass.name} model successfully registered`);
+          log.info(
+            `\x1b[7;49;36m${modelClass.name} model successfully registered\x1b[7;49;36m`
+          );
         } else {
           log.error(`❌ Failed to register ${modelClass.name} model`);
           throw new Error(`${modelClass.name} model registration failed`);
@@ -85,7 +89,7 @@ export class ModelRegistry {
       }
     }
 
-    log.info("🎉 All models initialized successfully");
+    log.info("\x1b[7;49;92mAll models initialized successfully\x1b[7;49;92m");
   }
 
   /**
@@ -110,7 +114,7 @@ export class ModelRegistry {
         await sequelize.models[modelClass.name].sync({ force: false });
         log.info(`Table ${schema}.${tableName} created successfully`);
       } else {
-        log.info(`Table ${schema}.${tableName} already exists`);
+        return;
       }
     } catch (error) {
       log.error(`Error checking/creating table ${schema}.${tableName}:`, error);

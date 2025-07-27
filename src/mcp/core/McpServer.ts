@@ -41,7 +41,7 @@ export class MCPServerService {
     this.transport = new StdioServerTransport();
 
     log.info(
-      `Instância do MCPServer criada: ${this.config.name} v${this.config.version}`
+      `\x1b[94mInstância do MCPServer criada: ${this.config.name} v${this.config.version}\x1b[94m`
     );
   }
 
@@ -54,7 +54,7 @@ export class MCPServerService {
 
       await this.server.connect(this.transport);
       this.isConnected = true;
-      log.info("MCPServer conectado com sucesso");
+      log.info("\x1b[94mMCPServer conectado com sucesso\x1b[94m");
     } catch (error) {
       log.error("Erro ao conectar MCPServer:", error);
       throw error;

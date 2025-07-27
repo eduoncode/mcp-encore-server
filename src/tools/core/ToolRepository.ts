@@ -1,18 +1,13 @@
 import log from "encore.dev/log";
 import { Op } from "sequelize";
 import { Tool } from "../models";
-import type {
-  ToolCreationAttributes,
-  ToolSearchParams,
-  ToolTestResult,
-} from "../types/tool.types";
-import type { PaginatedResponse } from "../../shared";
-import { PaginationUtils, ValidationUtils } from "../../shared/utils";
+import type { ToolCreationAttributes } from "../types/tool.types";
+
 import { databaseService } from "../../database/database";
 
 class ToolRepository {
   constructor() {
-    log.info("toolsRepository initialized");
+    log.info("\x1b[32mToolsRepository initialized\x1b[32m");
   }
 
   /**

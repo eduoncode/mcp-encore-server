@@ -7,12 +7,7 @@ import {
   createTextField,
   createJsonField,
 } from "../../database/core";
-import type {
-  ToolAttributes,
-  ToolCreationAttributes,
-  ToolInputSchema,
-  ToolAnnotations,
-} from "../types/tool.types";
+import type { ToolInputSchema, ToolAnnotations } from "../types/tool.types";
 
 @AutoRegister("tools")
 @Table({
@@ -99,12 +94,12 @@ export class Tool extends BaseModel {
     });
   }
 
-  // Inicialização customizada (opcional - o registry já cuida do básico)
-  public static async initializeModel(sequelize: any): Promise<void> {
-    // Inicialização customizada específica do Tool, se necessária
-    // O registry já cuida da inicialização básica
-    log.info("Tool model custom initialization completed");
-  }
+  // // Inicialização customizada (opcional - o registry já cuida do básico)
+  // public static async initializeModel(sequelize: any): Promise<void> {
+  //   // Inicialização customizada específica do Tool, se necessária
+  //   // O registry já cuida da inicialização básica
+  //   log.info("Tool model custom initialization completed");
+  // }
 }
 
 export default Tool;

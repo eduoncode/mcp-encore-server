@@ -11,7 +11,9 @@ export class Database {
   constructor(sequelizeInstance: Sequelize = SEQUELIZE_TYPESCRIPT_CONFIG) {
     this.sequelizeInstance = sequelizeInstance;
     initializeModels();
-    log.info("Database initialized with Sequelize TypeScript.");
+    log.info(
+      "\x1b[7;49;36mDatabase initialized with Sequelize TypeScript.\x1b[7;49;36m"
+    );
   }
 
   getSequelize(): Sequelize {
@@ -22,23 +24,6 @@ export class Database {
     if (!this.modelsInitialized) {
       try {
         await initializeModels();
-
-        if (!this.sequelizeInstance.models.Tool) {
-          log.warn("Tool model not found, attempting manual registration...");
-          await Tool.initializeModel(this.sequelizeInstance);
-        }
-
-        if (!this.sequelizeInstance.models.Tool) {
-          log.error("Failed to register Tool model after manual attempt");
-          throw new Error("Tool model initialization failed");
-        }
-
-        if (!this.sequelizeInstance.models.Resource) {
-          log.warn(
-            "Resource model not found, attempting manual registration..."
-          );
-          await Resource.initializeModel(this.sequelizeInstance);
-        }
 
         if (!this.sequelizeInstance.models.Resource) {
           log.error("Failed to register Resource model after manual attempt");
