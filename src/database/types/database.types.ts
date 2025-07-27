@@ -1,11 +1,4 @@
-import type {
-  Transaction,
-  QueryOptions,
-  FindOptions,
-  CreateOptions,
-  UpdateOptions,
-  DestroyOptions,
-} from "sequelize";
+import type { Transaction } from "sequelize";
 
 /**
  * Configurações de conexão de banco de dados

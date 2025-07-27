@@ -10,3 +10,27 @@ node_modules
 .docker/
 docker-compose.override.yml
 *.log
+
+# Coverage reports
+coverage/
+*.lcov
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Temporary files
+*.tmp
+*.temp
+.eslintcache
+
+# Build output
+dist/
+build/
+out/

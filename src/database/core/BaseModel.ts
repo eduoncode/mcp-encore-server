@@ -13,8 +13,8 @@ import {
  * Fornece funcionalidades comuns e padroniza a estrutura básica
  */
 export abstract class BaseModel<
-  TModelAttributes extends {} = any,
-  TCreationAttributes extends {} = TModelAttributes
+  TModelAttributes extends object = any,
+  TCreationAttributes extends object = TModelAttributes,
 > extends Model<TModelAttributes, TCreationAttributes> {
   @PrimaryKey
   @AutoIncrement

@@ -19,7 +19,7 @@ export const getDestructiveTools = api(
     try {
       const tools = await toolsRepository.getDestructiveTools();
       return {
-        tools: tools.map((tool) => tool.toJSON()),
+        tools: tools.map(tool => tool.toJSON()),
         total: tools.length,
       };
     } catch (error) {

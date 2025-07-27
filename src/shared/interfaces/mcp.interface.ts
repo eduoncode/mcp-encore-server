@@ -30,7 +30,7 @@ export interface McpPrompt {
 }
 
 export interface McpServerCapabilities {
-  logging?: {};
+  logging?: object;
   prompts?: {
     listChanged?: boolean;
   };

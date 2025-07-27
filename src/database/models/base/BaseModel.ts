@@ -19,8 +19,8 @@ import {
  * - Type safety com generics
  */
 export abstract class BaseModel<
-  TModelAttributes extends {} = any,
-  TCreationAttributes extends {} = TModelAttributes
+  TModelAttributes extends object = any,
+  TCreationAttributes extends object = TModelAttributes,
 > extends Model<TModelAttributes, TCreationAttributes> {
   /**
    * Chave primária auto-incrementável

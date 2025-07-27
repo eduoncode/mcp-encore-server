@@ -1,8 +1,6 @@
 import log from "encore.dev/log";
 import { Sequelize } from "sequelize-typescript";
 import { SEQUELIZE_TYPESCRIPT_CONFIG, initializeModels } from "../config";
-import { Tool } from "../../tools/models/Tool";
-import { Resource } from "../../resources/models";
 
 export class Database {
   private sequelizeInstance: Sequelize;

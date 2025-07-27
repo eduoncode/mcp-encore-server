@@ -1,6 +1,5 @@
 import log from "encore.dev/log";
 import { Sequelize, ModelCtor } from "sequelize-typescript";
-import { Model } from "sequelize-typescript";
 
 interface ModelClass extends ModelCtor {
   tableName: string;
@@ -57,7 +56,7 @@ export class ModelRegistry {
     );
 
     // Primeiro, adiciona todos os modelos ao Sequelize
-    const modelClasses = models.map((m) => m.modelClass);
+    const modelClasses = models.map(m => m.modelClass);
     sequelize.addModels(modelClasses);
 
     // Depois, executa inicialização customizada se existir
@@ -172,7 +171,7 @@ export class ModelRegistry {
    * Retorna informações sobre os modelos registrados
    */
   static getRegistryInfo(): { name: string; table: string; schema: string }[] {
-    return Array.from(this.registeredModels.values()).map((model) => ({
+    return Array.from(this.registeredModels.values()).map(model => ({
       name: model.modelClass.name,
       table: model.tableName,
       schema: model.schema,

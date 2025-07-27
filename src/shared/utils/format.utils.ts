@@ -40,7 +40,7 @@ export class FormatUtils {
   static toCamelCase(str: string): string {
     return str
       .replace(/[-_\s]+(.)?/g, (_, char) => (char ? char.toUpperCase() : ""))
-      .replace(/^(.)/, (char) => char.toLowerCase());
+      .replace(/^(.)/, char => char.toLowerCase());
   }
 
   /**
@@ -59,7 +59,9 @@ export class FormatUtils {
     maxLength: number,
     suffix: string = "..."
   ): string {
-    if (str.length <= maxLength) return str;
+    if (str.length <= maxLength) {
+      return str;
+    }
     return str.substring(0, maxLength - suffix.length) + suffix;
   }
 
@@ -67,7 +69,9 @@ export class FormatUtils {
    * Formata bytes para string legível
    */
   static formatBytes(bytes: number): string {
-    if (bytes === 0) return "0 Bytes";
+    if (bytes === 0) {
+      return "0 Bytes";
+    }
 
     const k = 1024;
     const sizes = ["Bytes", "KB", "MB", "GB", "TB"];

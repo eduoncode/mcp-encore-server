@@ -95,7 +95,7 @@ function validateSchema(value: any) {
   if (typeof value === "string") {
     try {
       parsedValue = JSON.parse(value);
-    } catch (error) {
+    } catch {
       throw new Error("Input schema must be valid JSON");
     }
   }
@@ -131,13 +131,13 @@ function validateObject(value: any) {
   if (typeof value === "string") {
     try {
       JSON.parse(value);
-    } catch (error) {
+    } catch {
       throw new Error("Invalid JSON format");
     }
   } else if (typeof value === "object") {
     try {
       JSON.stringify(value);
-    } catch (error) {
+    } catch {
       throw new Error("Invalid JSON object");
     }
   } else {

@@ -1,0 +1,18 @@
+# Arquivos e pastas gerados
+node_modules/
+dist/
+build/
+encore.gen/
+.encore/
+
+# Arquivos JavaScript compilados
+*.js
+*.mjs
+*.cjs
+
+# Arquivos de configuração que não precisam de lint
+docker-compose.yml
+package-lock.json
+
+# Arquivos de build do TypeScript
+tsconfig.tsbuildinfo
