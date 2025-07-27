@@ -1,7 +1,7 @@
 import { api } from "encore.dev/api";
 import log from "encore.dev/log";
 import { mcpServer } from "../mcp";
-import { IResponse } from "../interfaces/status.response.interface";
+import { McpStatusResponse } from "../types/mcp.types";
 
 export const getStatus = api(
   {
@@ -9,7 +9,7 @@ export const getStatus = api(
     method: "GET",
     path: "/mcp/status",
   },
-  async (): Promise<IResponse> => {
+  async (): Promise<McpStatusResponse> => {
     log.info("Requisição recebida no serviço MCP");
 
     try {
