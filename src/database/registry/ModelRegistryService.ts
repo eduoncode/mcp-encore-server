@@ -181,13 +181,13 @@ export class ModelRegistryService {
 
     try {
       // Separa modelos normais de temporários
-      const normalModels = models.filter((m) => !m.metadata.isTemporary);
-      const temporaryModels = models.filter((m) => m.metadata.isTemporary);
+      const normalModels = models.filter(m => !m.metadata.isTemporary);
+      const temporaryModels = models.filter(m => m.metadata.isTemporary);
 
       // Inicializa modelos normais primeiro
       if (normalModels.length > 0) {
         const normalModelClasses = normalModels.map(
-          (m) => m.modelClass as ModelCtor
+          m => m.modelClass as ModelCtor
         );
         sequelize.addModels(normalModelClasses);
         log.info(`Added ${normalModels.length} normal models to Sequelize`);
@@ -196,7 +196,7 @@ export class ModelRegistryService {
       // Inicializa modelos temporários
       if (temporaryModels.length > 0) {
         const tempModelClasses = temporaryModels.map(
-          (m) => m.modelClass as ModelCtor
+          m => m.modelClass as ModelCtor
         );
         sequelize.addModels(tempModelClasses);
         log.info(
@@ -258,9 +258,9 @@ export class ModelRegistryService {
 
     return {
       total: models.length,
-      autoRegistered: models.filter((m) => m.isAutoRegistered).length,
-      temporary: models.filter((m) => m.metadata.isTemporary).length,
-      withMigrations: models.filter((m) => m.metadata.migrationInfo).length,
+      autoRegistered: models.filter(m => m.isAutoRegistered).length,
+      temporary: models.filter(m => m.metadata.isTemporary).length,
+      withMigrations: models.filter(m => m.metadata.migrationInfo).length,
     };
   }
 }

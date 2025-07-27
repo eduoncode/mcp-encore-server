@@ -40,7 +40,9 @@ export class ValidationUtils {
     min: number = 0,
     max: number = Infinity
   ): boolean {
-    if (!value) return min === 0;
+    if (!value) {
+      return min === 0;
+    }
     return value.length >= min && value.length <= max;
   }
 

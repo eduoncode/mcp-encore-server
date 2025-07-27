@@ -105,7 +105,9 @@ export function EncryptedField(
       encoding,
       getter: function () {
         const encrypted = this.getDataValue(propertyKey);
-        if (!encrypted) return null;
+        if (!encrypted) {
+          return null;
+        }
 
         // TODO: Implementar descriptografia
         return encrypted;

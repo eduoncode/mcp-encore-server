@@ -45,7 +45,7 @@ export function createStringField(options: StringFieldOptions = {}) {
     ];
 
     // Aplica os decorators em sequência
-    decorators.forEach((decorator) => decorator(target, propertyKey));
+    decorators.forEach(decorator => decorator(target, propertyKey));
   };
 }
 
@@ -69,7 +69,7 @@ export function createTextField(
       }),
     ];
 
-    decorators.forEach((decorator) => decorator(target, propertyKey));
+    decorators.forEach(decorator => decorator(target, propertyKey));
   };
 }
 
@@ -131,7 +131,7 @@ export function createJsonField(options: JsonFieldOptions = {}) {
       }),
     ];
 
-    decorators.forEach((decorator) => decorator(target, propertyKey));
+    decorators.forEach(decorator => decorator(target, propertyKey));
   };
 }
 
@@ -144,7 +144,7 @@ function validateSchema(value: any) {
   if (typeof value === "string") {
     try {
       parsedValue = JSON.parse(value);
-    } catch (error) {
+    } catch {
       throw new Error("Input schema must be valid JSON");
     }
   }
@@ -180,13 +180,13 @@ function validateObject(value: any) {
   if (typeof value === "string") {
     try {
       JSON.parse(value);
-    } catch (error) {
+    } catch {
       throw new Error("Invalid JSON format");
     }
   } else if (typeof value === "object") {
     try {
       JSON.stringify(value);
-    } catch (error) {
+    } catch {
       throw new Error("Invalid JSON object");
     }
   } else {

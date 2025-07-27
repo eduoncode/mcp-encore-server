@@ -27,7 +27,7 @@ export const getToolsPaginated = api(
     try {
       const result = await toolsRepository.getToolsPaginated(limit, offset);
       return {
-        tools: result.tools.map((tool) => tool.toJSON()),
+        tools: result.tools.map(tool => tool.toJSON()),
         total: result.total,
         hasMore: result.hasMore,
       };

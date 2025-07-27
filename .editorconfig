@@ -1,0 +1,41 @@
+# EditorConfig is awesome: https://EditorConfig.org
+
+# top-most EditorConfig file
+root = true
+
+# Configuração padrão para todos os arquivos
+[*]
+indent_style = space
+indent_size = 2
+end_of_line = lf
+charset = utf-8
+trim_trailing_whitespace = true
+insert_final_newline = true
+max_line_length = 80
+
+# Arquivos TypeScript e JavaScript
+[*.{ts,tsx,js,jsx,mjs,cjs}]
+indent_size = 2
+quote_type = double
+
+# Arquivos JSON
+[*.json]
+indent_size = 2
+insert_final_newline = false
+
+# Arquivos YAML
+[*.{yml,yaml}]
+indent_size = 2
+
+# Arquivos Markdown
+[*.md]
+trim_trailing_whitespace = false
+max_line_length = off
+
+# Arquivos SQL
+[*.sql]
+indent_size = 4
+
+# Arquivos de configuração
+[{package.json,.prettierrc,.eslintrc}]
+indent_size = 2
