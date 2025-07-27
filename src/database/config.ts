@@ -1,8 +1,10 @@
 import { Sequelize } from "sequelize-typescript";
-
 import log from "encore.dev/log";
+import { ModelRegistry } from "./core/ModelRegistry";
+
+// Imports dos modelos (necessário para que os decorators sejam executados)
 import { Tool } from "../tools/models/Tool";
-import { Resource } from "../resources/models";
+import { Resource } from "../resources/models/Resource";
 
 export const SEQUELIZE_TYPESCRIPT_CONFIG = new Sequelize({
   database: process.env.DB_NAME || "encore_dev",
@@ -36,15 +38,10 @@ export const initializeModels = async (): Promise<void> => {
       "Database connection established successfully with TypeScript models."
     );
 
-    await Tool.initializeModel(SEQUELIZE_TYPESCRIPT_CONFIG);
-    await Resource.initializeModel(SEQUELIZE_TYPESCRIPT_CONFIG);
+    await ModelRegistry.initializeAll(SEQUELIZE_TYPESCRIPT_CONFIG);
 
-    if (SEQUELIZE_TYPESCRIPT_CONFIG.models.Tool) {
-      log.info("Tool model successfully registered.");
-    } else {
-      log.error("Failed to register Tool model.");
-      throw new Error("Tool model registration failed");
-    }
+    const registryInfo = ModelRegistry.getRegistryInfo();
+    log.info("Registered models:", registryInfo);
 
     if (process.env.DB_SYNCHRONIZE === "true") {
       log.info("Synchronizing models with database...");
@@ -59,4 +56,5 @@ export const initializeModels = async (): Promise<void> => {
     throw error;
   }
 };
+
 export default SEQUELIZE_TYPESCRIPT_CONFIG;

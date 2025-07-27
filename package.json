@@ -8,7 +8,8 @@
   "scripts": {
     "type-check": "tsc --noEmit",
     "test": "vitest",
-    "setup:dev": "pwsh ./setup-dev.ps1",
+    "setup:dev-windows": "pwsh ./setup-dev.ps1",
+    "setup:dev-unix": "./setup-dev.sh",
     "docker:up": "docker-compose up -d",
     "docker:down": "docker-compose down",
     "docker:logs": "docker-compose logs -f mssql"
