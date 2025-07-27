@@ -7,34 +7,12 @@ import {
   createTextField,
   createJsonField,
 } from "../../database/core";
-
-export interface ToolInputSchema {
-  type: "object";
-  properties: Record<string, any>;
-  required?: string[];
-}
-
-export interface ToolAnnotations {
-  readOnlyHint?: boolean;
-  destructiveHint?: boolean;
-  [key: string]: any;
-}
-
-export interface ToolAttributes {
-  id: number;
-  name: string;
-  description: string;
-  inputSchema: ToolInputSchema;
-  implementationPath: string;
-  annotations?: ToolAnnotations;
-  createdAt?: Date;
-  updatedAt?: Date;
-}
-
-export interface ToolCreationAttributes
-  extends Omit<ToolAttributes, "id" | "createdAt" | "updatedAt"> {
-  id?: number;
-}
+import type {
+  ToolAttributes,
+  ToolCreationAttributes,
+  ToolInputSchema,
+  ToolAnnotations,
+} from "../types/tool.types";
 
 @AutoRegister("tools")
 @Table({

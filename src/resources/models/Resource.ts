@@ -6,22 +6,10 @@ import {
   createStringField,
   createJsonField,
 } from "../../database/core";
-
-export interface ResourceAttributes {
-  id: number;
-  uri: string;
-  name: string;
-  description: string;
-  mime_type: string;
-  content_source_config: string;
-  createdAt?: Date;
-  updatedAt?: Date;
-}
-
-export interface ResourceCreationAttributes
-  extends Omit<ResourceAttributes, "id" | "createdAt" | "updatedAt"> {
-  id?: number;
-}
+import type {
+  ResourceAttributes,
+  ResourceCreationAttributes,
+} from "../types/resource.types";
 
 @AutoRegister("resources")
 @Table({

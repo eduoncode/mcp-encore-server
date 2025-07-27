@@ -1,5 +1,1 @@
-export {
-  Resource,
-  type ResourceAttributes,
-  type ResourceCreationAttributes,
-} from "./Resource";
+export { Resource } from "./Resource";
