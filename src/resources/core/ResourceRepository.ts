@@ -1,13 +1,16 @@
 import log from "encore.dev/log";
 import { Resource } from "../models";
 import { databaseService } from "../../database/database";
+import { ResourceCreationAttributes } from "../types/resource.types";
 
 export class ResourceRepository {
   constructor() {
-    log.info("ResourceRepository initialized");
+    log.info("\x1b[32mResourceRepository initialized\x1b[32m");
   }
 
-  async createResource(resourceData: any): Promise<Resource> {
+  async createResource(
+    resourceData: ResourceCreationAttributes
+  ): Promise<Resource> {
     await databaseService.ensureInitialized();
 
     const sequelize = databaseService.getSequelize();
@@ -23,11 +26,11 @@ export class ResourceRepository {
       );
 
       if (!resourceData.uri || resourceData.uri.trim() === "") {
-        throw new Error("Uri is required and cannot be empty");
+        throw new Error("uri is required and cannot be empty");
       }
 
       if (!resourceData.name || resourceData.name.trim() === "") {
-        throw new Error("Name is required and cannot be empty");
+        throw new Error("name is required and cannot be empty");
       }
 
       const resource = await Resource.create(resourceData);

@@ -1,7 +1,8 @@
 import { api } from "encore.dev/api";
-import { ToolCreationAttributes } from "../models";
+
 import { toolsRepository } from "../core/ToolRepository";
 import log from "encore.dev/log";
+import { ToolCreationAttributes } from "../types/tool.types";
 
 interface CreateToolRequest {
   name: string;

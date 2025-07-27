@@ -6,10 +6,6 @@ import {
   createStringField,
   createJsonField,
 } from "../../database/core";
-import type {
-  ResourceAttributes,
-  ResourceCreationAttributes,
-} from "../types/resource.types";
 
 @AutoRegister("resources")
 @Table({
@@ -64,10 +60,10 @@ export class Resource extends BaseModel {
     return this.findOne({ where: { name } });
   }
 
-  // Inicialização customizada (opcional)
-  public static async initializeModel(sequelize: any): Promise<void> {
-    log.info("Resource model custom initialization completed");
-  }
+  // // Inicialização customizada (opcional)
+  // public static async initializeModel(sequelize: any): Promise<void> {
+  //   log.info("Resource model custom initialization completed");
+  // }
 }
 
 export default Resource;

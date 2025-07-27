@@ -1,7 +1,8 @@
 import { api } from "encore.dev/api";
 import log from "encore.dev/log";
-import { ResourceCreationAttributes } from "../models";
+
 import { resourcesRepository } from "../core/ResourceRepository";
+import { ResourceCreationAttributes } from "../types/resource.types";
 
 interface CreateResourceRequest {
   uri: string;
@@ -43,8 +44,8 @@ export const createResource = api(
       const resource = await resourcesRepository.createResource(resourceData);
       return {
         ...resource.toJSON(),
-        createdAt: resource.createdAt?.toISOString() || "",
-        updatedAt: resource.createdAt?.toISOString() || "",
+        createdAt: resource.createdAt.toISOString() || "",
+        updatedAt: resource.createdAt.toISOString() || "",
       };
     } catch (error) {
       log.error("Erro ao criar recurso:", error);
