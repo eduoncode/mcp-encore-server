@@ -2,15 +2,7 @@ import log from "encore.dev/log";
 import { databaseService } from "../../database/database";
 import { PromptCreationAttributes } from "../types/prompt.types";
 import { Prompt } from "../models/Prompt";
-
-interface SequelizeValidationError extends Error {
-  name: "SequelizeValidationError";
-  errors: Array<{
-    path: string;
-    message: string;
-    value: unknown;
-  }>;
-}
+import { SequelizeValidationError } from "../../shared/interfaces/sequelize-validation.interface";
 
 export class PromptRepository {
   constructor() {
