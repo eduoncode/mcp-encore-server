@@ -162,7 +162,7 @@ export class Resource extends Model<
         await sequelize.models.Resource.sync({ force: false });
         log.info("Resources table created successfully");
       } else {
-        log.info("Resources table already exists");
+        return;
       }
     } catch (error) {
       console.error("Error checking/creating resources table:", error);

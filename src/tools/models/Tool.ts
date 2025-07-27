@@ -256,7 +256,7 @@ export class Tool extends Model<ToolAttributes, ToolCreationAttributes> {
         await sequelize.models.Tool.sync({ force: false });
         log.info("Tools table created successfully");
       } else {
-        log.info("Tools table already exists");
+        return;
       }
     } catch (error) {
       console.error("Error checking/creating tools table:", error);
