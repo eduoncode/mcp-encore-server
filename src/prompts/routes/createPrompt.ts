@@ -1,7 +1,7 @@
 import { api } from "encore.dev/api";
 import log from "encore.dev/log";
 import { PromptCreationAttributes } from "../types/prompt.types";
-import { promptRepository } from "../core/PromptRepository";
+import { promptsRepository } from "../core/PromptRepository";
 
 interface CreatePromptRequest {
   name: string;
@@ -37,7 +37,7 @@ export const createPrompt = api(
         template_content: req.template_content,
       };
 
-      const prompt = await promptRepository.createPrompt(promptData);
+      const prompt = await promptsRepository.createPrompt(promptData);
       return {
         ...prompt.toJSON(),
         createdAt: prompt.createdAt.toISOString() || "",

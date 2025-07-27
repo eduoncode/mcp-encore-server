@@ -58,6 +58,79 @@ export class PromptRepository {
       throw error;
     }
   }
+
+  async getAllPrompts() {
+    await databaseService.ensureInitialized();
+
+    try {
+      const prompts = await Prompt.findAll({
+        order: [["createdAt", "DESC"]],
+      });
+      log.info(`Found ${prompts.length} prompts`);
+      return prompts;
+    } catch (error) {
+      log.error("Failed to get all prompts:", error);
+      throw error;
+    }
+  }
+
+  async getPromptById(id: number) {
+    await databaseService.ensureInitialized();
+
+    try {
+      const prompt = await Prompt.findByPk(id);
+      if (prompt) {
+        log.info(`Found prompt: ${prompt.name}`);
+      } else {
+        log.warn(`Prompt not found with id: ${id}`);
+      }
+      return prompt;
+    } catch (error) {
+      log.error("Failed to get prompt by id:", error);
+      throw error;
+    }
+  }
+
+  async getPromptByName(name: string) {
+    await databaseService.ensureInitialized();
+
+    try {
+      const prompt = await Prompt.findOne({ where: { name } });
+      if (prompt) {
+        log.info(`Found prompt: ${prompt.name}`);
+      } else {
+        log.warn(`Prompt not found with name: ${name}`);
+      }
+      return prompt;
+    } catch (error) {
+      log.error("Failed to get prompt by name:", error);
+      throw error;
+    }
+  }
+
+  async getPromptsPaginated(limit: number, offset: number) {
+    await databaseService.ensureInitialized();
+
+    try {
+      const { count, rows } = await Prompt.findAndCountAll({
+        limit,
+        offset,
+        order: [["createdAt", "DESC"]],
+      });
+
+      log.info(
+        `Found ${rows.length} prompts (page: ${Math.floor(offset / limit) + 1})`
+      );
+      return {
+        prompts: rows,
+        total: count,
+        hasMore: offset + limit < count,
+      };
+    } catch (error) {
+      log.error("Failed to get paginated prompts:", error);
+      throw error;
+    }
+  }
 }
 
-export const promptRepository = new PromptRepository();
+export const promptsRepository = new PromptRepository();
