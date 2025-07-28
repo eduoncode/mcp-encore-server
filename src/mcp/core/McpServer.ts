@@ -1,18 +1,12 @@
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { StdioServerTransport } from "@modelcontextprotocol/sdk/server/stdio.js";
+import { Transport } from "@modelcontextprotocol/sdk/shared/transport.js";
 import log from "encore.dev/log";
-
-interface McpServerConfig {
-  name: string;
-  version: string;
-  title: string;
-  capabilities?: any;
-  instructions?: string;
-}
+import { McpServerConfig } from "../types/mcp.types";
 
 export class MCPServerService {
   private server: McpServer;
-  private transport: StdioServerTransport;
+  private transport: Transport;
   private isConnected: boolean = false;
   private config: McpServerConfig;
 
@@ -21,28 +15,82 @@ export class MCPServerService {
       name: "MCPServer",
       version: "1.0.0",
       title: "MCP Server",
+      description: "MCP Server using Encore.dev",
       capabilities: {},
       instructions: "",
     }
   ) {
     this.config = config;
+
+    const serverCapabilities = this.buildServerCapabilities(
+      config.capabilities
+    );
+
     this.server = new McpServer(
       {
         name: config.name,
         version: config.version,
-        title: config.title,
       },
       {
-        capabilities: config.capabilities || {},
-        instructions: config.instructions || "",
+        capabilities: serverCapabilities,
       }
     );
 
-    this.transport = new StdioServerTransport();
+    this.transport = this.createTransport(config.transport);
 
     log.info(
-      `\x1b[94mInstância do MCPServer criada: ${this.config.name} v${this.config.version}\x1b[94m`
+      `\x1b[94mInstância do MCPServer criada: ${this.config.name} v${this.config.version}\x1b[0m`
     );
+  }
+
+  private buildServerCapabilities(
+    capabilities: McpServerConfig["capabilities"]
+  ) {
+    const serverCapabilities: any = {};
+
+    if (capabilities.logging) {
+      serverCapabilities.logging = {};
+    }
+
+    if (capabilities.tools) {
+      serverCapabilities.tools = {
+        listChanged: true,
+      };
+    }
+
+    if (capabilities.resources) {
+      serverCapabilities.resources = {
+        subscribe: true,
+        listChanged: true,
+      };
+    }
+
+    if (capabilities.prompts) {
+      serverCapabilities.prompts = {
+        listChanged: true,
+      };
+    }
+
+    return serverCapabilities;
+  }
+
+  private createTransport(
+    transportConfig?: McpServerConfig["transport"]
+  ): Transport {
+    const transportType = transportConfig?.type || "stdio";
+
+    switch (transportType) {
+      case "stdio":
+        return new StdioServerTransport();
+      case "http":
+        // Para implementação futura de HTTP transport
+        throw new Error("HTTP transport não implementado ainda");
+      case "websocket":
+        // Para implementação futura de WebSocket transport
+        throw new Error("WebSocket transport não implementado ainda");
+      default:
+        return new StdioServerTransport();
+    }
   }
 
   async connect(): Promise<void> {
@@ -69,9 +117,7 @@ export class MCPServerService {
       }
 
       this.isConnected = false;
-      if (!this.isConnected) {
-        await this.server.close();
-      }
+      await this.server.close();
       log.info("MCPServer desconectado");
     } catch (error) {
       log.error("Erro ao desconectar MCPServer:", error);
@@ -79,6 +125,24 @@ export class MCPServerService {
     }
   }
 
+  /**
+   * Obtém a instância do transport
+   */
+  getTransport(): Transport {
+    return this.transport;
+  }
+
+  /**
+   * Atualiza a configuração do servidor
+   */
+  updateConfig(newConfig: Partial<McpServerConfig>): void {
+    this.config = { ...this.config, ...newConfig };
+    log.info("Configuração do MCPServer atualizada");
+  }
+
+  /**
+   * Obtém a instância do servidor MCP para configuração de handlers
+   */
   getServer(): McpServer {
     return this.server;
   }
@@ -91,13 +155,19 @@ export class MCPServerService {
     name: string;
     version: string;
     title: string;
+    description?: string;
     connected: boolean;
+    capabilities: McpServerConfig["capabilities"];
+    transport: string;
   } {
     return {
       name: this.config.name,
       version: this.config.version,
       title: this.config.title,
+      description: this.config.description,
       connected: this.isConnected,
+      capabilities: this.config.capabilities,
+      transport: this.config.transport?.type || "stdio",
     };
   }
 }
