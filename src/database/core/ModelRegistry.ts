@@ -1,7 +1,7 @@
 import log from "encore.dev/log";
 import { Sequelize, ModelCtor } from "sequelize-typescript";
 
-interface ModelClass extends ModelCtor {
+export interface ModelClass extends ModelCtor {
   tableName: string;
   initializeModel?: (sequelize: Sequelize) => Promise<void>;
 }

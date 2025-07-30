@@ -1,5 +1,5 @@
 export { ModelRegistry } from "./ModelRegistry";
-export { AutoRegister, JsonField } from "./decorators";
+export { AutoRegister, JsonField } from "../decorators";
 export { BaseModel } from "./BaseModel";
 export {
   createStringField,
