@@ -19,15 +19,6 @@ export interface McpStatusResponse extends BaseResponse {
 export interface McpServerConfig {
   name: string;
   version: string;
-  title: string;
-  description?: string;
-  instructions?: string;
-  capabilities: {
-    logging?: boolean;
-    tools?: boolean;
-    resources?: boolean;
-    prompts?: boolean;
-  };
   transport?: {
     type: "stdio" | "http" | "websocket";
     options?: Record<string, any>;
