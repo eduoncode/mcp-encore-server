@@ -1,10 +1,6 @@
 // Modelos base
 export * from "./base/BaseModel";
 
-// Decorators
-export * from "./decorators/registry.decorators";
-export * from "./decorators/field.decorators";
-
 // Field factories (com prefixo para evitar conflitos)
 export {
   createStringField,
