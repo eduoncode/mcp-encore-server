@@ -6,14 +6,7 @@ import {
   ResourceCreationAttributes,
   ResourceResponse,
 } from "../types/resource.types";
-
-interface CreateResourceRequest {
-  uri: string;
-  name: string;
-  description?: string;
-  mime_type: string;
-  content_source_config?: string;
-}
+import { CreateResourceRequestSchema } from "./dto/createResource.schema";
 
 export const createResource = api(
   {
@@ -21,7 +14,7 @@ export const createResource = api(
     method: "POST",
     path: "/resource",
   },
-  async (req: CreateResourceRequest): Promise<ResourceResponse> => {
+  async (req: CreateResourceRequestSchema): Promise<ResourceResponse> => {
     log.info(`Criando novo recurso: ${req.name}`);
 
     try {

@@ -3,18 +3,7 @@ import { api } from "encore.dev/api";
 import { toolsRepository } from "../core/ToolRepository";
 import log from "encore.dev/log";
 import { ToolCreationAttributes } from "../types/tool.types";
-
-interface CreateToolRequest {
-  name: string;
-  description: string;
-  inputSchema: {
-    type: "object";
-    properties: Record<string, any>;
-    required?: string[];
-  };
-  implementationPath: string;
-  annotations?: Record<string, any>;
-}
+import { CreateToolRequestSchema } from "./dto/createTool.schema";
 
 interface CreateToolResponse {
   id: number;
@@ -33,7 +22,7 @@ interface CreateToolResponse {
 
 export const createTool = api(
   { expose: true, method: "POST", path: "/tools" },
-  async (req: CreateToolRequest): Promise<CreateToolResponse> => {
+  async (req: CreateToolRequestSchema): Promise<CreateToolResponse> => {
     log.info(`Criando nova ferramenta: ${req.name}`);
 
     try {

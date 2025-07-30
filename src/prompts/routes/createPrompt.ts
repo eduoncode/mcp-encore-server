@@ -2,13 +2,7 @@ import { api } from "encore.dev/api";
 import log from "encore.dev/log";
 import { PromptCreationAttributes } from "../types/prompt.types";
 import { promptsRepository } from "../core/PromptRepository";
-
-interface CreatePromptRequest {
-  name: string;
-  description?: string;
-  template_content: string;
-  arguments_schema?: string;
-}
+import { CreatePromptRequestSchema } from "./dto/createPrompt.schema";
 
 interface CreatePromptResponse {
   id: number;
@@ -26,7 +20,7 @@ export const createPrompt = api(
     method: "POST",
     path: "/prompt",
   },
-  async (req: CreatePromptRequest): Promise<CreatePromptResponse> => {
+  async (req: CreatePromptRequestSchema): Promise<CreatePromptResponse> => {
     log.info(`Criando novo prompt: ${req.name}`);
 
     try {
