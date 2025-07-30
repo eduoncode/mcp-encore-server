@@ -149,7 +149,7 @@ export class MCPServerService {
       name: this.config.name,
       version: this.config.version,
       connected: this.isConnected,
-      transport: this.config.transport?.type || "stdio",
+      transport: this.config.transport?.type || "http",
     };
   }
 }
