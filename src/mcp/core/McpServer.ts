@@ -24,10 +24,19 @@ export class MCPServerService {
   ) {
     this.config = config;
 
-    this.server = new McpServer({
-      name: config.name,
-      version: config.version,
-    });
+    this.server = new McpServer(
+      {
+        name: config.name,
+        version: config.version,
+      },
+      {
+        capabilities: {
+          tools: {},
+          resources: {},
+          prompts: {},
+        },
+      }
+    );
 
     this.tool = this.server.registerTool(
       "add",
