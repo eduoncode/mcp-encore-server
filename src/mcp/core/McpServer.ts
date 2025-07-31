@@ -5,8 +5,7 @@ import log from "encore.dev/log";
 import { McpServerConfig } from "../types/mcp.types";
 import { StreamableHTTPServerTransport } from "@modelcontextprotocol/sdk/server/streamableHttp.js";
 import { randomUUID } from "node:crypto";
-import z from "zod";
-import axios from "axios";
+import * as tools from "./tools";
 
 process.env.NODE_TLS_REJECT_UNAUTHORIZED = "0";
 
@@ -15,7 +14,6 @@ export class MCPServerService {
   private transport: Transport;
   private isConnected: boolean = false;
   private config: McpServerConfig;
-  private tool: any;
 
   private static instance: MCPServerService;
 
@@ -41,34 +39,9 @@ export class MCPServerService {
       }
     );
 
-    this.tool = this.server.registerTool(
-      "get_weather",
-      {
-        title: "Get Weather",
-        description: "Gets the current weather for a specified city.",
-        inputSchema: {
-          city: z.string().describe("The name of the city, e.g., 'London'"),
-        },
-      },
-      async ({ city }) => {
-        try {
-          const response = await axios.get(`https://wttr.in/${city}?format=j1`);
-          const data = response.data;
-          const weather = data.current_condition[0];
-          const formatted = `Current weather in ${data.nearest_area[0].areaName[0].value}: ${weather.weatherDesc[0].value}, Temperature: ${weather.temp_C}°C, Humidity: ${weather.humidity}%.`;
-          return { content: [{ type: "text", text: formatted }] };
-        } catch (error) {
-          const errorMessage =
-            error instanceof Error ? error.message : "Unknown error";
-          return {
-            isError: true,
-            content: [
-              { type: "text", text: `Failed to get weather: ${errorMessage}` },
-            ],
-          };
-        }
-      }
-    );
+    Object.values(tools).forEach(tool => {
+      this.server.registerTool(tool.name, tool.schema, tool.handler);
+    });
     this.transport = this.createTransport(config.transport);
 
     log.info(
