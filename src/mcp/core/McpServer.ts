@@ -6,6 +6,7 @@ import { McpServerConfig } from "../types/mcp.types";
 import { StreamableHTTPServerTransport } from "@modelcontextprotocol/sdk/server/streamableHttp.js";
 import { randomUUID } from "node:crypto";
 import * as tools from "./tools";
+import * as resources from "./resources";
 
 process.env.NODE_TLS_REJECT_UNAUTHORIZED = "0";
 
@@ -39,8 +40,24 @@ export class MCPServerService {
       }
     );
 
+    // Registro dinâmico de ferramentas
     Object.values(tools).forEach(tool => {
       this.server.registerTool(tool.name, tool.schema, tool.handler);
+    });
+
+    Object.values(resources).forEach((resource: any) => {
+      if (resource.uri) {
+        this.server.registerResource(
+          resource.name,
+          resource.uri,
+          resource.schema,
+          resource.handler
+        );
+      } else {
+        log.warn(
+          `Recurso '${resource.name}' não possui uma URI definida e não será registrado.`
+        );
+      }
     });
     this.transport = this.createTransport(config.transport);
 
@@ -60,7 +77,6 @@ export class MCPServerService {
     transportConfig?: McpServerConfig["transport"]
   ): Transport {
     const transportType = transportConfig?.type || "http";
-
     switch (transportType) {
       case "stdio":
         return new StdioServerTransport();
