@@ -1,0 +1,1 @@
+export { teamGreeting } from "./teamGreeting";

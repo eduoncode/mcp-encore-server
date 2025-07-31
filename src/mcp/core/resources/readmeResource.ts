@@ -1,11 +1,11 @@
 import fs from "fs/promises";
 import path from "path";
 // import { z } from "zod";
-interface MCPTextContent {
-  type: "text";
-  text: string;
-  _meta?: Record<string, unknown>;
-}
+// interface MCPTextContent {
+//   type: "text";
+//   text: string;
+//   _meta?: Record<string, unknown>;
+// }
 
 export const readmeResource = {
   name: "project_readme",
@@ -27,14 +27,16 @@ export const readmeResource = {
   },
   handler: async () => {
     try {
-      const readmePath = path.resolve(__dirname, "../../../../README.md");
+      const readmePath = path.join(process.cwd(), "README.md");
       const content = await fs.readFile(readmePath, "utf-8");
       return {
-        content: [
+        contents: [
           {
             type: "text",
             text: content,
-          } satisfies MCPTextContent,
+            uri: "readme://project/README.md",
+            blob: undefined, // garantir que blob seja definido se o schema exigir
+          },
         ],
       };
     } catch (error) {
@@ -42,11 +44,13 @@ export const readmeResource = {
         error instanceof Error ? error.message : "Unknown error";
       return {
         isError: true,
-        content: [
+        contents: [
           {
             type: "text",
             text: `Falha ao ler README.md: ${errorMessage}`,
-          } satisfies MCPTextContent,
+            uri: "readme://project/README.md",
+            blob: undefined, // garantir que blob seja definido se o schema exigir
+          },
         ],
       };
     }

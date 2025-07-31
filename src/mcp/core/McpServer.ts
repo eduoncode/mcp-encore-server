@@ -7,6 +7,7 @@ import { StreamableHTTPServerTransport } from "@modelcontextprotocol/sdk/server/
 import { randomUUID } from "node:crypto";
 import * as tools from "./tools";
 import * as resources from "./resources";
+import * as prompts from "./prompts";
 
 process.env.NODE_TLS_REJECT_UNAUTHORIZED = "0";
 
@@ -59,6 +60,11 @@ export class MCPServerService {
         );
       }
     });
+
+    Object.values(prompts).forEach((prompt: any) => {
+      this.server.registerPrompt(prompt.name, prompt.schema, prompt.handler);
+    });
+
     this.transport = this.createTransport(config.transport);
 
     log.info(
