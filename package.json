@@ -23,6 +23,7 @@
   },
   "devDependencies": {
     "@eslint/js": "^9.32.0",
+    "@types/axios": "^0.9.36",
     "@types/eslint__js": "^8.42.3",
     "@types/node": "^20.5.7",
     "@types/sequelize": "^4.28.20",
@@ -43,6 +44,7 @@
   },
   "dependencies": {
     "@modelcontextprotocol/sdk": "^1.17.0",
+    "axios": "^1.11.0",
     "encore.dev": "^1.48.11",
     "sequelize": "^6.37.7",
     "sequelize-typescript": "^2.1.6",
