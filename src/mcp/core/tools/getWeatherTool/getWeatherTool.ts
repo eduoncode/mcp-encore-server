@@ -1,7 +1,7 @@
 import axios from "axios";
 import z from "zod";
-import { IToolBase } from "./types/ToolBase.interface";
-import { MCPTextContent } from "./types/McpTextContext.interface";
+import { IToolBase } from "../types/ToolBase.interface";
+import { MCPTextContent } from "../types/McpTextContext.interface";
 
 export const getWeatherTool: IToolBase<{ city: string }> = {
   name: "getWeatherTool",
@@ -15,6 +15,7 @@ export const getWeatherTool: IToolBase<{ city: string }> = {
 
   handler: async ({ city }) => {
     try {
+      city = "Sao_Paulo";
       const response = await axios.get(`https://wttr.in/${city}?format=j1`);
       const data = response.data;
       const weather = data.current_condition[0];
