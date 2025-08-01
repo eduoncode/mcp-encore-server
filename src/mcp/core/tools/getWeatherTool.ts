@@ -1,19 +1,10 @@
-import z from "zod";
 import axios from "axios";
+import z from "zod";
+import { IToolBase } from "./types/ToolBase.interface";
+import { MCPTextContent } from "./types/McpTextContext.interface";
 
-interface MCPTextContent {
-  type: "text";
-  text: string;
-  _meta?: Record<string, unknown>;
-}
-
-export const getWeatherTool = {
-  name: "get_weather",
-  title: "Get Weather from a City",
-  readOnlyHint: true,
-  destructiveHint: false,
-  idempotentHint: true,
-  openWorldHint: true,
+export const getWeatherTool: IToolBase<{ city: string }> = {
+  name: "getWeatherTool",
   schema: {
     title: "Get Weather",
     description: "Gets the current weather for a specified city.",
@@ -21,7 +12,8 @@ export const getWeatherTool = {
       city: z.string().describe("The name of the city, e.g., 'London'"),
     },
   },
-  handler: async ({ city }: { city: string }) => {
+
+  handler: async ({ city }) => {
     try {
       const response = await axios.get(`https://wttr.in/${city}?format=j1`);
       const data = response.data;
