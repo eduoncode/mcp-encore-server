@@ -9,6 +9,11 @@ interface MCPTextContent {
 
 export const getWeatherTool = {
   name: "get_weather",
+  title: "Get Weather from a City",
+  readOnlyHint: true,
+  destructiveHint: false,
+  idempotentHint: true,
+  openWorldHint: true,
   schema: {
     title: "Get Weather",
     description: "Gets the current weather for a specified city.",
