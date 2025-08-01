@@ -14,7 +14,6 @@ export const getStatus = api(
 
     try {
       const status = mcpServer.isConnected();
-      log.debug("Status do MCP:", status);
       return {
         status: status ? "online" : "offline",
         service: "MCP Server",

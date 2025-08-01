@@ -3,15 +3,7 @@ import { BaseResponse } from "../../shared";
 /**
  * Interface de resposta específica do serviço MCP
  */
-export interface McpStatusResponse extends BaseResponse {
-  capabilities?: {
-    tools?: boolean;
-    resources?: boolean;
-    prompts?: boolean;
-  };
-  connectedClients?: number;
-  version?: string;
-}
+export type McpStatusResponse = BaseResponse;
 
 /**
  * Configuração do servidor MCP
