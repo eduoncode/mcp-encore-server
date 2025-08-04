@@ -33,11 +33,17 @@ export const verifyUserAccess: IToolBase<{
         },
       });
 
+      const hasAccess =
+        Array.isArray(response.data) && response.data.length > 0;
+      const accessText = hasAccess
+        ? `has access to activity ${idActivity}. ${JSON.stringify(response.data, null, 2)}`
+        : "does not have access to activity " + idActivity + ".";
+
       return {
         content: [
           {
             type: "text",
-            text: `User ${login} ${Array.isArray(response.data) && response.data.length === 0 ? "does not have" : "has"} access to activity ${idActivity}. ${Array.isArray(response.data) && response.data.length === 0 ? "" : JSON.stringify(response.data, null, 2)}`,
+            text: `User ${login} ${accessText}`,
           } satisfies MCPTextContent,
         ],
       };
