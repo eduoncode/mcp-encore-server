@@ -1,7 +1,10 @@
-import axios from "axios";
 import z from "zod";
 import { IToolBase } from "../types/ToolBase.interface";
 import { MCPTextContent } from "../types/McpTextContext.interface";
+import { AuthenticatedApiClient } from "../../../../auth";
+import { secret } from "encore.dev/config";
+
+const keyApim = secret("KEY_APIM_AUTORIZADOR");
 
 export const verifyUserAccess: IToolBase<{
   login: string;
@@ -21,15 +24,15 @@ export const verifyUserAccess: IToolBase<{
 
   handler: async ({ login, idActivity }) => {
     try {
-      const response = await axios.get(
-        `envAutorizador?idActivityBPM=${idActivity}&login=${login}`,
-        {
-          headers: {
-            "Ocp-Apim-Subscription-Key": "xxxxxxxxx",
-            Authorization: "Bearer eyJ...",
-          },
-        }
-      );
+      const client = new AuthenticatedApiClient();
+      const response = await client.call({
+        method: "GET",
+        url: `https://api-g-d.multiplan.com.br/service/v2/activity/details?idActivityBPM=${idActivity}&login=${login}`,
+        headers: {
+          "Ocp-Apim-Subscription-Key": keyApim() ?? "",
+        },
+      });
+
       return {
         content: [
           {
