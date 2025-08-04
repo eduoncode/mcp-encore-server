@@ -37,7 +37,7 @@ export const verifyUserAccess: IToolBase<{
         content: [
           {
             type: "text",
-            text: `User ${login} has access to activity ${idActivity}: ${JSON.stringify(response.data, null, 2) ?? "Acesso não encontrado"}`,
+            text: `User ${login} ${Array.isArray(response.data) && response.data.length === 0 ? "does not have" : "has"} access to activity ${idActivity}. ${Array.isArray(response.data) && response.data.length === 0 ? "" : JSON.stringify(response.data, null, 2)}`,
           } satisfies MCPTextContent,
         ],
       };
