@@ -13,7 +13,7 @@ import { Prompt } from "../prompts/models/Prompt";
 export const SEQUELIZE_TYPESCRIPT_CONFIG = new Sequelize({
   database: process.env.DB_NAME || "encore_dev",
   dialect: "mssql",
-  logging: process.env.DB_LOGGING === "true" ? log.info : false,
+  logging: process.env.DB_LOGGING === "true" ? msg => log.info(msg) : false,
   host: process.env.DB_HOST || "localhost",
   port: parseInt(process.env.DB_PORT || "1433", 10),
   username: process.env.DB_USER || "sa",
