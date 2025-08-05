@@ -1,5 +1,6 @@
 import fs from "fs/promises";
 import path from "path";
+
 // import { z } from "zod";
 // interface MCPTextContent {
 //   type: "text";
@@ -15,15 +16,15 @@ export const readmeResource = {
   // Para o método `registerResource`, o segundo argumento é um ResourceTemplate
   // ou uma URI literal, e o terceiro são os metadados.
   // O handler é o quarto argumento.
-  // Adaptando para o padrão que você está usando para tools (name, schema, handler),
-  // onde 'schema' representa os metadados e inputSchema (se houver).
+  // Adaptando para o padrão que estamos usando para tools (name, schema, handler),
+  // onde schema representa os metadados e inputSchema (se houver).
   schema: {
-    // Este 'schema' aqui representa os metadados do recurso (Resource)
+    // Este schema aqui representa os metadados do recurso (Resource)
     title: "Project README",
     description: "Retorna o conteúdo do README.md do projeto.",
     // Para recursos, o inputSchema geralmente não é usado para leitura simples como este.
     // Se este recurso pudesse ser parametrizado (ex: readme://{version}),
-    // você definiria um 'uriTemplate' e o handler receberia os parâmetros.
+    // definiriamos um 'uriTemplate' e o handler receberia os parâmetros.
   },
   handler: async () => {
     try {
