@@ -1,4 +1,6 @@
-import { secret } from "encore.dev/config";
+import "dotenv/config";
+import log from "encore.dev/log";
+import NodeCache from "node-cache";
 import { ClientSecretCredential, TokenCredential } from "@azure/identity";
 import axios, {
   AxiosInstance,
@@ -6,11 +8,19 @@ import axios, {
   AxiosResponse,
   InternalAxiosRequestConfig,
 } from "axios";
-import NodeCache from "node-cache";
 
-const tenantId = secret("AZURE_TENANT_ID");
-const clientId = secret("AZURE_CLIENT_ID");
-const clientSecret = secret("AZURE_CLIENT_SECRET");
+const tenantId =
+  process.env.AZURE_TENANT_ID ||
+  (log.debug("AZURE_TENANT_ID is not defined in environment variables"), "");
+
+const clientId =
+  process.env.AZURE_CLIENT_ID ||
+  (log.debug("AZURE_CLIENT_ID is not defined in environment variables"), "");
+
+const clientSecret =
+  process.env.AZURE_CLIENT_SECRET ||
+  (log.debug("AZURE_CLIENT_SECRET is not defined in environment variables"),
+  "");
 
 const tokenCache = new NodeCache({ stdTTL: 300, checkperiod: 60 }); // 5 minutos padrão
 
@@ -22,9 +32,9 @@ export abstract class AzureAuthenticatedAxios {
 
   constructor(scope: string, axiosConfig?: AxiosRequestConfig) {
     this.credential = new ClientSecretCredential(
-      tenantId() ?? "",
-      clientId() ?? "",
-      clientSecret() ?? ""
+      tenantId ?? "",
+      clientId ?? "",
+      clientSecret ?? ""
     );
     this.scope = scope;
     this.cacheKey = `azure_token_${scope}`;

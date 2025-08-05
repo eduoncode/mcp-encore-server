@@ -1,10 +1,13 @@
 import z from "zod";
+import log from "encore.dev/log";
 import { IToolBase } from "../types/ToolBase.interface";
 import { MCPTextContent } from "../types/McpTextContext.interface";
 import { AuthenticatedApiClient } from "../../../../auth";
-import { secret } from "encore.dev/config";
 
-const keyApim = secret("KEY_APIM_AUTORIZADOR");
+const keyApim =
+  process.env.KEY_APIM_AUTORIZADOR ||
+  (log.debug("KEY_APIM_AUTORIZADOR is not defined in environment variables"),
+  "");
 
 export const verifyUserAccess: IToolBase<{
   login: string;
@@ -29,7 +32,7 @@ export const verifyUserAccess: IToolBase<{
         method: "GET",
         url: `https://api-g-d.multiplan.com.br/service/v2/activity/details?idActivityBPM=${idActivity}&login=${login}`,
         headers: {
-          "Ocp-Apim-Subscription-Key": keyApim() ?? "",
+          "Ocp-Apim-Subscription-Key": keyApim ?? "",
         },
       });
 

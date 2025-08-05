@@ -1,14 +1,16 @@
-import "dotenv/config";
 import { AzureAuthenticatedAxios } from "./core/AzureAuthenticatedAxios";
 import { AxiosRequestConfig, AxiosResponse } from "axios";
 import log from "encore.dev/log";
-import { secret } from "encore.dev/config";
 
-const clientId = secret("AZURE_CLIENT_ID");
+const clientId =
+  process.env.AZURE_CLIENT_ID ||
+  (() => {
+    log.debug("AZURE_CLIENT_ID is not defined in environment variables");
+  });
 
 export class AuthenticatedApiClient extends AzureAuthenticatedAxios {
   constructor() {
-    super(`${clientId()}/.default`);
+    super(`${clientId}/.default`);
   }
 
   async call<T>(config: AxiosRequestConfig): Promise<AxiosResponse<T>> {
