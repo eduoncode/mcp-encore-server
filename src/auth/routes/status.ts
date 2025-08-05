@@ -20,7 +20,7 @@ export const getStatus = api(
       const status = true;
       return {
         status: status ? "online" : "offline",
-        service: "Auth",
+        service: "Auth Service",
         timestamp: new Date(),
       };
     } catch (error) {
